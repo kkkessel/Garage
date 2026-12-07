@@ -1,0 +1,195 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  classes = {};
+  objectVersion = 56;
+  objects = {
+
+/* Begin PBXBuildFile section */
+    000000000000000000000011 /* Garage.m in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000021; };
+    000000000000000000000012 /* GarageWeb.html in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000022; };
+    000000000000000000000013 /* Icon60@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000023; };
+    000000000000000000000014 /* Icon60@3x.png in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000024; };
+    000000000000000000000015 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000025; };
+    000000000000000000000016 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000026; };
+    000000000000000000000017 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000000027; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+    000000000000000000000020 /* Garage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Garage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    000000000000000000000021 /* Garage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Garage.m; sourceTree = "<group>"; };
+    000000000000000000000022 /* GarageWeb.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = GarageWeb.html; sourceTree = "<group>"; };
+    000000000000000000000023 /* Icon60@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon60@2x.png"; sourceTree = "<group>"; };
+    000000000000000000000024 /* Icon60@3x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon60@3x.png"; sourceTree = "<group>"; };
+    000000000000000000000025 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+    000000000000000000000026 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+    000000000000000000000027 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+    000000000000000000000028 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+    000000000000000000000032 /* Frameworks */ = {
+      isa = PBXFrameworksBuildPhase;
+      buildActionMask = 2147483647;
+      files = (000000000000000000000015, 000000000000000000000016, 000000000000000000000017);
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+    000000000000000000000041 = {
+      isa = PBXGroup;
+      children = (000000000000000000000042, 000000000000000000000044, 000000000000000000000045);
+      sourceTree = "<group>";
+    };
+    000000000000000000000042 /* Garage */ = {
+      isa = PBXGroup;
+      children = (000000000000000000000021, 000000000000000000000022, 000000000000000000000028, 000000000000000000000043);
+      name = Garage;
+      path = ios;
+      sourceTree = "<group>";
+    };
+    000000000000000000000043 /* Icons */ = {
+      isa = PBXGroup;
+      children = (000000000000000000000023, 000000000000000000000024);
+      path = Icons;
+      sourceTree = "<group>";
+    };
+    000000000000000000000044 /* Frameworks */ = {
+      isa = PBXGroup;
+      children = (000000000000000000000025, 000000000000000000000026, 000000000000000000000027);
+      name = Frameworks;
+      sourceTree = "<group>";
+    };
+    000000000000000000000045 /* Products */ = {
+      isa = PBXGroup;
+      children = (000000000000000000000020);
+      name = Products;
+      sourceTree = "<group>";
+    };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+    000000000000000000000002 /* Garage */ = {
+      isa = PBXNativeTarget;
+      buildConfigurationList = 000000000000000000000059;
+      buildPhases = (000000000000000000000031, 000000000000000000000032, 000000000000000000000033);
+      buildRules = ();
+      dependencies = ();
+      name = Garage;
+      productName = Garage;
+      productReference = 000000000000000000000020;
+      productType = "com.apple.product-type.application";
+    };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+    000000000000000000000001 /* Project object */ = {
+      isa = PBXProject;
+      attributes = { LastUpgradeCheck = 1500; };
+      buildConfigurationList = 000000000000000000000058;
+      compatibilityVersion = "Xcode 14.0";
+      developmentRegion = ru;
+      hasScannedForEncodings = 0;
+      knownRegions = (ru, Base);
+      mainGroup = 000000000000000000000041;
+      productRefGroup = 000000000000000000000045;
+      projectDirPath = "";
+      projectRoot = "";
+      targets = (000000000000000000000002);
+    };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+    000000000000000000000033 /* Resources */ = {
+      isa = PBXResourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (000000000000000000000012, 000000000000000000000013, 000000000000000000000014);
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+    000000000000000000000031 /* Sources */ = {
+      isa = PBXSourcesBuildPhase;
+      buildActionMask = 2147483647;
+      files = (000000000000000000000011);
+      runOnlyForDeploymentPostprocessing = 0;
+    };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+    000000000000000000000051 /* Debug */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        DEBUG_INFORMATION_FORMAT = dwarf;
+        GCC_C_LANGUAGE_STANDARD = gnu17;
+        GCC_OPTIMIZATION_LEVEL = 0;
+        IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+        SDKROOT = iphoneos;
+      };
+      name = Debug;
+    };
+    000000000000000000000052 /* Release */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CLANG_ENABLE_MODULES = YES;
+        CLANG_ENABLE_OBJC_ARC = YES;
+        DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+        GCC_C_LANGUAGE_STANDARD = gnu17;
+        IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+        SDKROOT = iphoneos;
+      };
+      name = Release;
+    };
+    000000000000000000000053 /* Debug */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = 5;
+        GENERATE_INFOPLIST_FILE = NO;
+        INFOPLIST_FILE = ios/Info.plist;
+        MARKETING_VERSION = 0.5.0;
+        PRODUCT_BUNDLE_IDENTIFIER = io.kessel.garage;
+        PRODUCT_NAME = Garage;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        TARGETED_DEVICE_FAMILY = 1;
+      };
+      name = Debug;
+    };
+    000000000000000000000054 /* Release */ = {
+      isa = XCBuildConfiguration;
+      buildSettings = {
+        CODE_SIGN_STYLE = Automatic;
+        CURRENT_PROJECT_VERSION = 5;
+        GENERATE_INFOPLIST_FILE = NO;
+        INFOPLIST_FILE = ios/Info.plist;
+        MARKETING_VERSION = 0.5.0;
+        PRODUCT_BUNDLE_IDENTIFIER = io.kessel.garage;
+        PRODUCT_NAME = Garage;
+        SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+        TARGETED_DEVICE_FAMILY = 1;
+      };
+      name = Release;
+    };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+    000000000000000000000058 = {
+      isa = XCConfigurationList;
+      buildConfigurations = (000000000000000000000051, 000000000000000000000052);
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+    000000000000000000000059 = {
+      isa = XCConfigurationList;
+      buildConfigurations = (000000000000000000000053, 000000000000000000000054);
+      defaultConfigurationIsVisible = 0;
+      defaultConfigurationName = Release;
+    };
+/* End XCConfigurationList section */
+  };
+  rootObject = 000000000000000000000001;
+}

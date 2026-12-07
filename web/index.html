@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111319" media="(prefers-color-scheme: dark)">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <title>Garage</title>
+  <script src="data.js"></script>
+  <script>
+    {
+      const data = window.GarageData;
+      try {
+        const channel = window.webkit?.messageHandlers?.garage;
+        const raw = channel ? window.__garageInitial : window.localStorage.getItem(data.storageKey);
+        window.GarageInitialState = raw == null ? data.emptyState() : data.validate(JSON.parse(raw));
+        document.documentElement.dataset.theme = window.GarageInitialState.theme;
+      } catch {
+        window.GarageInitialState = null;
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="icons.css">
+</head>
+<body>
+  <main>
+    <section class="screen active" id="home" aria-labelledby="home-title">
+      <div class="page">
+        <header class="page-header"><h1 id="home-title">Garage</h1></header>
+        <section class="hero" aria-labelledby="car-name">
+          <div class="hero-copy"><h2 id="car-name">Лада Приора</h2><p id="car-meta">2007 г. · 1,6 л</p></div>
+          <div class="stage" id="car-stage" tabindex="0" role="group" aria-label="Трёхмерная модель. Используй стрелки или перетаскивание, чтобы повернуть автомобиль">
+            <div class="ground" aria-hidden="true"></div>
+            <img class="car-fallback" id="car-fallback" alt="" draggable="false">
+            <canvas id="car-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="no-model" id="no-model" hidden><i class="icon car" aria-hidden="true"></i>Нет модели</div>
+          <button type="button" class="orbit" id="reset-car" aria-label="Сбросить ракурс автомобиля" title="Сбросить ракурс"><i class="icon orbit-icon" aria-hidden="true"></i>360°</button>
+        </section>
+
+        <button type="button" class="group odo" data-action="odometer">
+          <span class="tile blue"><i class="icon gauge" aria-hidden="true"></i></span>
+          <span class="odo-label">Пробег</span>
+          <span id="home-odometer" class="odo-value"></span>
+          <i class="icon chevron row-chevron" aria-hidden="true"></i>
+        </button>
+
+        <dl class="group totals" aria-label="Расходы на автомобиль">
+          <div><dt>За месяц</dt><dd id="month-total">0 ₽</dd></div>
+          <div><dt>За год</dt><dd id="year-total">0 ₽</dd></div>
+        </dl>
+
+        <div class="home-actions">
+          <button class="primary home-add" type="button" data-action="new"><i class="icon plus" aria-hidden="true"></i>Добавить запись</button>
+          <button class="secondary" type="button" data-action="plans"><i class="icon checklist" aria-hidden="true"></i>Планы</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="service" inert aria-labelledby="service-title">
+      <div class="page">
+        <header class="page-header"><h1 id="service-title">Обслуживание</h1></header>
+        <div id="service-list"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="history" inert aria-labelledby="history-title">
+      <div class="page">
+        <header class="page-header">
+          <h1 id="history-title">История</h1>
+          <div class="toolbar">
+            <button type="button" class="tool-button" id="history-filter" data-action="filter" aria-label="Фильтр истории"><i class="icon filter" aria-hidden="true"></i></button>
+            <button type="button" class="tool-button" data-action="new" aria-label="Добавить запись"><i class="icon plus" aria-hidden="true"></i></button>
+          </div>
+        </header>
+        <div id="history-content"></div>
+      </div>
+    </section>
+
+    <section class="screen" id="settings" inert aria-labelledby="settings-title">
+      <div class="page">
+        <header class="page-header"><h1 id="settings-title">Настройки</h1></header>
+        <h2 class="section-label">Автомобиль</h2>
+        <div class="group settings-group" id="car-settings"></div>
+        <h2 class="section-label">Оформление</h2>
+        <div class="group settings-group" id="theme-settings"></div>
+        <h2 class="section-label">Данные</h2>
+        <div class="group settings-group" id="backup-settings"></div>
+        <p class="footnote">Записи хранятся на этом устройстве.</p>
+        <h2 class="section-label">Обновления</h2>
+        <div class="group settings-group garage-updates">
+          <button type="button" class="secondary" id="check-update">Проверить обновления</button>
+          <p class="footnote" id="update-status" role="status"></p>
+          <p class="footnote" id="update-notes" hidden></p>
+          <button type="button" class="secondary" id="download-update" hidden>Скачать IPA</button>
+        </div>
+        <p class="version">Garage <span id="garage-version">0.5.0</span></p>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Основные разделы">
+    <div class="tab-inner">
+      <button type="button" data-tab="home" aria-current="page"><i class="icon car" aria-hidden="true"></i>Гараж</button>
+      <button type="button" data-tab="service"><i class="icon wrench" aria-hidden="true"></i>Обслуживание</button>
+      <button type="button" data-tab="history"><i class="icon history" aria-hidden="true"></i>История</button>
+      <button type="button" data-tab="settings"><i class="icon settings" aria-hidden="true"></i>Настройки</button>
+    </div>
+  </nav>
+
+  <dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="model.js"></script>
+  <script src="reflections.js"></script>
+  <script src="fallback.js"></script>
+  <script src="car.js"></script>
+  <script src="swipe.js"></script>
+  <script src="updates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
